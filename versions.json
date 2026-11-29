@@ -1,0 +1,42 @@
+{
+  "stb": {
+    "repository": "https://github.com/nothings/stb",
+    "commit": "a7d4c2175630e1ea5b6f8dd00ab96fed0b97b96d"
+  },
+  "miniaudio": {
+    "repository": "https://github.com/mackron/miniaudio",
+    "commit": "877ea4a7c2601c7b0f2a44e83dfac42e6470fea6"
+  },
+  "luau": {
+    "repository": "https://github.com/luau-lang/luau",
+    "commit": "9457397af45f9d69423c5168d23fddd998a5f0fd"
+  },
+  "lz4": {
+    "repository": "https://github.com/lz4/lz4",
+    "commit": "ebb370ca83af193212df4dcbadcc5d87bc0de2f0"
+  },
+  "fastnoise": {
+    "repository": "https://github.com/Auburn/FastNoiseLite",
+    "commit": "7ccfbc16eb1c932568f177d63a9ba51d89bbe516"
+  },
+  "enet": {
+    "repository": "https://github.com/lsalzman/enet",
+    "commit": "2662c0de09e36f2a2030ccc2c528a3e4c9e8138a"
+  },
+  "sokol": {
+    "repository": "https://github.com/floooh/sokol-zig",
+    "commit": "3cfccad6ece1280ce46fe79de22e15bbbdb7211f"
+  },
+  "shdc": {
+    "repository": "https://github.com/floooh/sokol-tools-bin",
+    "commit": "6801e61ab7ea64dd9369ae9ff2f46d20c61fc655"
+  },
+  "zmath": {
+    "repository": "https://github.com/zig-gamedev/zmath",
+    "commit": "43250209495cfb8a1a8d56c2977c563139c6eafe"
+  },
+  "imgui": {
+    "repository": "https://github.com/floooh/dcimgui.git",
+    "commit": "2c0e382fc10771bbd5dac15fc34f7fab84f87917"
+  }
+}

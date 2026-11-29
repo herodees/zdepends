@@ -1,0 +1,11 @@
+.{
+    .name = .zdepends,
+    .version = "0.1.0",
+    .fingerprint = 0x008c2bdfb7c241d8,
+    .minimum_zig_version = "0.17.1",
+    .dependencies = .{
+        .sokol = .{ .path = "libs/sokol/upstream" },
+        .shdc = .{ .path = "libs/shdc/upstream" },
+    },
+    .paths = .{ "build.zig", "build.zig.zon", "libs", "tests", "README.md", "versions.json" },
+}
