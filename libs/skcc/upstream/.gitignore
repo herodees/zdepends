@@ -1,0 +1,6 @@
+.fibs/
+.vscode/
+CMakeLists.txt
+CMakePresets.json
+.tools/
+build/

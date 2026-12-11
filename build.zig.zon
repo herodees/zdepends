@@ -7,5 +7,5 @@
         .sokol = .{ .path = "libs/sokol/upstream" },
         .shdc = .{ .path = "libs/shdc/upstream" },
     },
-    .paths = .{ "build.zig", "build.zig.zon", "libs", "tests", "README.md", "versions.json" },
+    .paths = .{ "build.zig", "build.zig.zon", "libs", "tests", "README.md", "versions.json", "tools" },
 }

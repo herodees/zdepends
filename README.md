@@ -32,3 +32,36 @@ Other proposed modules: lz4, fastnoise, enet, zmath. zvfs stays separate. CI is 
 ## Maintenance
 
 Original upstream licenses must accompany all vendored files. Do not add build outputs, nested .git folders, or downloaded caches. Keep wrapper changes separate from upstream code and document patches. Update locked revisions only in a reviewed commit. Luau sandboxing and execution limits are engine responsibilities; the smoke test only compiles and loads a trusted script.
+
+## Optional SKCC shader compiler
+
+SKCC is an experimental source-built alternative to sokol-shdc. Existing
+SHDC paths and default dependency builds are unchanged. This archive includes
+its Zig wrapper and upstream sources from the supplied GitHub archive.
+
+```sh
+zig build -Dwith_skcc=true skcc
+zig build -Dwith_skcc=true skcc-test
+```
+
+The install step writes `zig-out/bin/skcc` (or `skcc.exe` on Windows).
+SKCC is already vendored and locked in `versions.json` at `47ad7287cc2d1c95277c4b0d80add3e141332348`.
+If restoring a missing upstream directory, run `python tools/vendor_skcc.py`.
+The script handles read-only Git pack files on Windows.
+Commit `libs/skcc/upstream` and the updated manifest. The vendor script is
+not part of normal builds. See `libs/skcc/README.md` for details.
+
+Engine build integration is opt-in (not applied to ZEngine by this change):
+
+```zig
+const deps = b.dependency("zdepends", .{
+    .target = target,
+    .optimize = optimize,
+    .with_skcc = true,
+});
+const shader_run = b.addRunArtifact(deps.artifact("skcc"));
+// Add the existing shader input, include tracking, output and CLI flags.
+```
+
+The compiler targets the build host, even if the engine is cross-compiled.
+Keep SHDC until SKCC output is validated against engine shader and GPU tests.

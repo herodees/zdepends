@@ -6,10 +6,20 @@ const noise = @import("libs/fastnoise/build.zig");
 const luau = @import("libs/luau/build.zig");
 const imgui = @import("libs/imgui/build.zig");
 const enet = @import("libs/enet/build.zig");
+const skcc = @import("libs/skcc/build.zig");
 
 pub fn build(b: *std.Build) void {
     const target = b.standardTargetOptions(.{});
     const optimize = b.standardOptimizeOption(.{});
+    const with_skcc = b.option(bool, "with_skcc", "Build the experimental SKCC host compiler") orelse false;
+    if (with_skcc) {
+        const compiler = skcc.create(b);
+        const install = b.addInstallArtifact(compiler, .{});
+        b.getInstallStep().dependOn(&install.step);
+        b.step("skcc", "Install the SKCC host compiler").dependOn(&install.step);
+        b.step("skcc-test", "Compile a shader to Zig with SKCC").dependOn(skcc.addSmokeTest(b, compiler));
+    }
+
     const ui = imgui.create(b, target, optimize);
     const graphics = b.dependency("sokol", .{
         .target = target,

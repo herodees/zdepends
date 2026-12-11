@@ -38,5 +38,9 @@
   "imgui": {
     "repository": "https://github.com/floooh/dcimgui.git",
     "commit": "2c0e382fc10771bbd5dac15fc34f7fab84f87917"
+  },
+  "skcc": {
+    "repository": "https://github.com/floooh/skcc",
+    "commit": "47ad7287cc2d1c95277c4b0d80add3e141332348"
   }
 }
