@@ -1,7 +1,7 @@
 .{
-    .name = .entt,
+    .name = .zig_ecs,
     .version = "1.0.0",
-    .fingerprint = 0x73ce37d06ced93a8,
+    .fingerprint = 0x8b33ab096ced93a8,
     .minimum_zig_version = "0.17.0",
     .dependencies = .{},
     .paths = .{

@@ -2,7 +2,7 @@
 
 **Bootstrap repository, not a populated or build-tested release.**
 
-A curated desktop game SDK for Zig 0.17.1. Windows and Linux are the intended targets. Each library has its own build entry and thin ABI module. Sokol uses its vendored upstream build with a local shader-tool dependency; zmath and EnTT are imported directly. No changes to the upstream C/C++ source are intended. The initial ABI surfaces are deliberately small, not full bindings.
+A curated desktop game SDK for Zig 0.17.1. Windows and Linux are the intended targets. Each library has its own build entry and thin ABI module. Sokol uses its vendored upstream build with a local shader-tool dependency; zmath and zig-ecs are imported directly. No changes to the upstream C/C++ source are intended. The initial ABI surfaces are deliberately small, not full bindings.
 
 ## Maintainer setup (one time)
 
@@ -25,26 +25,26 @@ root.addImport("sokol", deps.module("sokol"));
 root.addImport("stb", deps.module("stb"));
 root.addImport("miniaudio", deps.module("miniaudio"));
 root.addImport("luau", deps.module("luau"));
-root.addImport("entt", deps.module("entt"));
+root.addImport("ecs", deps.module("zig-ecs"));
 ```
 
 Other proposed modules: lz4, fastnoise, enet, zmath. zvfs stays separate. CI is configured but has not run. The Zig package fingerprint, source selection, platform linker flags and ABI declarations need compiler validation. Do not treat this repository as a verified SDK until that is done.
 
-## EnTT (native Zig ECS)
+## zig-ecs (native Zig ECS)
 
-The supplied `libs/entt` snapshot is a native Zig ECS, not the C++ EnTT
-library. The public `entt` module points to `libs/entt/src/ecs.zig` and
+The supplied `libs/zig-ecs` snapshot is a native Zig ECS, not the C++ EnTT
+library. The public `zig-ecs` module points to `libs/zig-ecs/src/ecs.zig` and
 uses the engine's target and optimization settings. It requires no C/C++
 linking, additional manifest dependency, or vendor download.
 
 ```zig
 const std = @import("std");
-const entt = @import("entt");
+const ecs = @import("ecs");
 
 const Position = struct { x: f32, y: f32 };
 
 pub fn example(allocator: std.mem.Allocator) void {
-    var registry = entt.Registry.init(allocator);
+    var registry = ecs.Registry.init(allocator);
     defer registry.deinit();
 
     const entity = registry.create();
@@ -59,7 +59,7 @@ The local package declares version 1.0.0 and minimum Zig 0.17.0.
 Compatibility with the root package's Zig 0.17.1 is not yet build-tested.
 The supplied snapshot has no verified upstream URL, commit, or license file.
 Restore and verify its original license and provenance before redistribution.
-Keep the existing `libs/entt` directory committed; `tools/vendor.py` does not
+Keep the existing `libs/zig-ecs` directory committed; `tools/vendor.py` does not
 fetch or replace this snapshot.
 
 ## Maintenance

@@ -38,7 +38,7 @@ def remove_tree(path):
 def main():
     lock = ROOT / 'versions.json'
     existing = json.loads(lock.read_text()) if lock.exists() else {}
-    # Preserve separately managed snapshots, including the local EnTT module.
+    # Preserve separately managed snapshots, including the local zig-ecs module.
     resolved = dict(existing)
     with tempfile.TemporaryDirectory() as tmp:
         stage = pathlib.Path(tmp)

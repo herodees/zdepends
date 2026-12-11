@@ -44,8 +44,8 @@ pub fn build(b: *std.Build) void {
         .luau = luau.create(b, target, optimize),
         .enet = enet.create(b, target, optimize),
         .sokol = graphics_module,
-        .entt = b.addModule("entt", .{
-            .root_source_file = b.path("libs/entt/src/ecs.zig"),
+        .ecs = b.addModule("zig-ecs", .{
+            .root_source_file = b.path("libs/zig-ecs/src/ecs.zig"),
             .target = target,
             .optimize = optimize,
         }),
@@ -68,7 +68,7 @@ pub fn build(b: *std.Build) void {
     root.addImport("enet", modules.enet);
     root.addImport("sokol", modules.sokol);
     root.addImport("zmath", modules.zmath);
-    root.addImport("entt", modules.entt);
+    root.addImport("ecs", modules.ecs);
     root.addImport("imgui", ui);
     const tests = b.addTest(.{ .root_module = root });
     const run = b.addRunArtifact(tests);

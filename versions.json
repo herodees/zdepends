@@ -43,11 +43,11 @@
     "repository": "https://github.com/floooh/skcc",
     "commit": "47ad7287cc2d1c95277c4b0d80add3e141332348"
   },
-  "entt": {
+  "zig-ecs": {
     "repository": null,
     "commit": null,
     "version": "1.0.0",
-    "source_path": "libs/entt",
+    "source_path": "libs/zig-ecs",
     "source": "supplied local snapshot"
   }
 }
