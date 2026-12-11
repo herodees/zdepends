@@ -38,7 +38,8 @@ def remove_tree(path):
 def main():
     lock = ROOT / 'versions.json'
     existing = json.loads(lock.read_text()) if lock.exists() else {}
-    resolved = {}
+    # Preserve separately managed snapshots, including the local EnTT module.
+    resolved = dict(existing)
     with tempfile.TemporaryDirectory() as tmp:
         stage = pathlib.Path(tmp)
         for name, (repo, ref) in SOURCES.items():

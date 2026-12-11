@@ -7,6 +7,7 @@ const enet = @import("enet");
 const luau = @import("luau");
 const sokol = @import("sokol");
 const zmath = @import("zmath");
+const entt = @import("entt");
 
 test "stb rejects invalid image" {
     var x: c_int = 0;
@@ -63,4 +64,27 @@ test "Dear ImGui creates and destroys a context" {
     const context = imgui.igCreateContext(null) orelse return error.OutOfMemory;
     defer imgui.igDestroyContext(context);
     try std.testing.expect(imgui.igGetVersion() != null);
+}
+
+test "entt registry lifecycle" {
+    const Position = struct {
+        x: f32,
+        y: f32,
+    };
+
+    var registry = entt.Registry.init(std.testing.allocator);
+    defer registry.deinit();
+
+    const entity = registry.create();
+    try std.testing.expect(registry.valid(entity));
+
+    registry.add(entity, Position{ .x = 10, .y = 20 });
+    try std.testing.expect(registry.has(Position, entity));
+    try std.testing.expectEqual(Position{ .x = 10, .y = 20 }, registry.getConst(Position, entity));
+
+    registry.get(Position, entity).x = 30;
+    try std.testing.expectEqual(@as(f32, 30), registry.getConst(Position, entity).x);
+
+    registry.destroy(entity);
+    try std.testing.expect(!registry.valid(entity));
 }
